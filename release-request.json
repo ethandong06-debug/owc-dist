@@ -1,0 +1,15 @@
+{
+  "version": "A3.7.60",
+  "version_code": 30760,
+  "tag": "A3.7.60",
+  "apk_url": "https://aka.doubaocdn.com/s/8JzZEowibU",
+  "asset_name": "OpenWrt-Console-A3.7.60-arm64.apk",
+  "sha256": "069d70e115670774b2c16d2e8152f6ac05a4bf4cd86f82d8edd95cc95cda0013",
+  "size": 26987506,
+  "signature": "npIIj7Z3wRLoeOAs27qz125xnoDRDvI/pxtQHFbXBASq6VODhUp+PfKAyGFngEiAANEjK84JvCo+HvVNlYSPDg==",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.60/OpenWrt-Console-A3.7.60-arm64.apk"
+  ],
+  "download_url": "https://aka.doubaocdn.com/s/8JzZEowibU",
+  "notes": "# A3.7.60 — 安卓资源页接入存储用量\n\n- 版本：`A3.7.60 / 30760`；配套后端：`H3.4.31`\n- 日期：2026-12-02；类型：arm64 签名 APK\n\n## 变更\n\n- `RouterSnapshot` 接入 `storage`，兼容 `disk/rootfs/overlay` 别名；缺失时显示“未上报”，不伪造 0。\n- 资源详情页新增存储卡：占用百分比、进度条、已用/总量/剩余、文件系统路径与 `statfs · 5 秒采样`。\n- 资源摘要新增存储行；预览数据补 `/overlay` 示例。\n- 只统计后端根分区（优先 `/overlay`，回退 `/`），不汇总 USB/TF 卡。\n\n## 验证\n\n- `flutter test --no-pub`：427 passed / 1 skipped / 0 failed。\n- `flutter analyze --no-pub --no-fatal-infos`：0 error / 0 warning / 195 info。\n- APK：26,987,506 B；SHA256 `069d70e115670774b2c16d2e8152f6ac05a4bf4cd86f82d8edd95cc95cda0013`；v2 签名通过。\n- CDN：https://aka.doubaocdn.com/s/8JzZEowibU\n\n## 限制\n\n- 未在真实安卓机上点击验收；只描述单个根分区，不汇总 USB/TF 卡。\n- App 内置安装器推荐后端仍为 H3.4.29；H3.4.31 需在 App 内后端更新或手动安装。\n"
+}
