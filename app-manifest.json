@@ -1,9 +1,9 @@
 {
-  "version": "A3.7.64",
-  "version_code": 30764,
-  "url": "https://aka.doubaocdn.com/s/TxhZu3QziC",
-  "sha256": "28c8313e73faa4b838b89a6803c7a58d75c0acf76bc7e3462116aa9621f802ee",
-  "size": 30238445,
-  "signature": "qXcqd9uAJGlHp+U6u2CMJrEjQ83MGfmNCG7D0MIJ7Fjlk+SWDJrRK8C2VsCG4d22tJRCRvmCqWNYqtQU87REDQ==",
-  "notes": "# A3.7.64 / H3.4.33 — 修复后端拖慢整机网络\n\n- 版本：`A3.7.64 / 30764`\n- 配套后端：`H3.4.33`\n- 日期：2026-12-06\n- 类型：arm64 签名 APK（内置 H3.4.33 后端）\n\n## 修复内容\n\n1. **空策略不再挂 nft forward 钩子**：家长控制没有任何规则时，后端会清理 `inet owc` 表和 `OWC_POL` 跳转；有规则且未变化时不再每分钟重写 `nft -f`，只有链丢失才重建。\n2. **WireGuard 不再默认暴露 WAN**：没有 peer 时删除 `owcwg` WAN UDP 放行，删除最后一个 peer 立即收回；只有实际分享/待连接时才开放端口。\n3. **HTTPS 默认只监听 IPv4**：安装器默认 `0.0.0.0:8443`；只有显式开启 IPv6 远程或存在 `/etc/owc/tls/allow_wan_v6` 标记时才双栈监听，并修复 IPv6 规则重复残留。\n\n## 验证\n\n- Go 单元测试：空策略清理、固定策略不重复重写、WireGuard 有无 peer 的 WAN 规则切换全部通过。\n- Flutter：`431 passed / 1 skipped / 0 failed`；`flutter analyze` 0 error。\n- APK：包名 `com.jason.openwrtconsole.v3`，`versionName=A3.7.64`，`versionCode=30764`，APK Signature Scheme v2 通过。\n- 尚未在真实路由器上复测恢复出厂后的网络延迟，建议安装后在原故障场景复查。\n\n## 制品\n\n- APK：`OpenWrt 控制台-A3.7.64-arm64.apk`\n- 大小：30,238,445 B\n- SHA256：`28c8313e73faa4b838b89a6803c7a58d75c0acf76bc7e3462116aa9621f802ee`\n- 内置后端：`H3.4.33`（3,256,190 B）\n- CDN：https://aka.doubaocdn.com/s/TxhZu3QziC\n- 飞书：https://my.feishu.cn/file/ImCgbpBDVo6bOJx1QDOcGaBpnyd"
+  "version": "A3.7.65",
+  "version_code": 30765,
+  "url": "https://aka.doubaocdn.com/s/iR9POLSnOc",
+  "sha256": "74c5274faaeb6d6c85a296fbd82a96f2802eb170385ba22e4997273914820d80",
+  "size": 30238221,
+  "signature": "PgtQIjFSj9lt9YvCczO/nDF6ZzQF8AbkcIg0jw6pG+YhvW9QjqJvfnD7W/6cvgldDNc944s0rF5W3DiKp4h1Dg==",
+  "notes": "# A3.7.65 / H3.4.34 — 修复后端拖慢整机网络\n\n- 版本：`A3.7.65 / 30765`\n- 配套后端：`H3.4.34`\n- 日期：2026-12-06\n- 类型：arm64 签名 APK（内置 H3.4.34 后端）\n\n## 修复内容\n\n1. **空策略不再挂 nft forward 钩子**：家长控制没有任何规则时，后端会清理 `inet owc` 表和 `OWC_POL` 跳转；有规则且未变化时不再每分钟重写 `nft -f`，只有链丢失才重建。\n2. **WireGuard 不再默认暴露 WAN**：没有 peer 时删除 `owcwg` WAN UDP 放行，删除最后一个 peer 立即收回；无 peer 时和解也不再执行 `nft list ruleset` 全量扫描，只有实际分享/待连接时才开放端口。\n3. **HTTPS 默认只监听 IPv4**：安装器默认 `0.0.0.0:8443`；只有显式开启 IPv6 远程或存在 `/etc/owc/tls/allow_wan_v6` 标记时才双栈监听，并修复 IPv6 规则重复残留。\n\n## 验证\n\n- Go 单元测试：空策略清理、固定策略不重复重写、WireGuard 有无 peer 的 WAN 规则切换、无 peer 跳过完整 nft 扫描全部通过。\n- Flutter：`431 passed / 1 skipped / 0 failed`；`flutter analyze` 0 error。\n- APK：包名 `com.jason.openwrtconsole.v3`，`versionName=A3.7.65`，`versionCode=30765`，APK Signature Scheme v2 通过。\n- 尚未在真实路由器上复测恢复出厂后的网络延迟，建议安装后在原故障场景复查。\n\n## 制品\n\n- APK：`OpenWrt 控制台-A3.7.65-arm64.apk`\n- 大小：30,238,221 B\n- SHA256：`74c5274faaeb6d6c85a296fbd82a96f2802eb170385ba22e4997273914820d80`\n- 内置后端：`H3.4.34`（3,256,209 B）\n- CDN：https://aka.doubaocdn.com/s/iR9POLSnOc\n- 飞书：https://my.feishu.cn/file/MY5pbXWUMowK0dxqdp9cSHwqnff"
 }
