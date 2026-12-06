@@ -1,0 +1,15 @@
+{
+  "version": "A3.7.75",
+  "version_code": 30775,
+  "tag": "A3.7.75",
+  "apk_url": "https://aka.doubaocdn.com/s/7lYKoyhXxw",
+  "download_url": "https://aka.doubaocdn.com/s/7lYKoyhXxw",
+  "asset_name": "OpenWrt-Console-A3.7.75-arm64.apk",
+  "sha256": "35ed7a6b8d3425e3e5b0915e1915cdcacdd824554a844a8d19374e6820614afa",
+  "size": 30434713,
+  "signature": "8rT7pvLkKFI8Zwk84g2pMTNUy5tSxse/u+5HII/hxhRYyvGyAgeF/yftesGkk2JGgVhsU0VgCz/gUNaygzKtCw==",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.75/OpenWrt-Console-A3.7.75-arm64.apk"
+  ],
+  "notes": "# A3.7.75 / 30775 — 雅典娜屏幕文案大白话\n\n- 版本：`A3.7.75 / 30775`\n- 配套后端：`H3.4.37`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 优化\n\n1. 「即时控制」改为「快速控制」，「轮播编排」改为「自动轮播」，「频道」改为「第 N 组」，「模块」改为「显示内容」。\n2. 状态卡里的 `PID`、`控制口`、`PONG`、`多模式/单模式` 分别改为进程号、本机端口、已连通、多组轮播/单条轮播。\n3. 所有参数标签改成日常说法：GPIO 后端/base/按键编号 → 按键读取方式/编号起点/实体按键编号；MQTT Broker/Topic → 消息推送服务器/消息主题；心知天气 Key → 天气服务密钥；WAN IP 查询 URL → 公网 IP 查询地址；HTTP 文本 URL → 网页文字地址。\n4. 临时文字、滚动文字、ASCII 提示统一改成“只能输入英文、数字、符号和 ℃，中文显示不了”。\n5. 空状态、校验提示、服务启停弹窗、底部保存栏全部改成普通用户能理解的表达；保留“小屏幕约 6–9 个英文字母、不能中文、不是实时镜像”的边界说明。\n6. 页面底部继续显示 `A3.7.75 · 后端版本 · 驱动版本`，满足版本号可见要求。\n\n## 验证\n\n- Flutter：`flutter analyze` 0 error / 0 warning；`flutter test` 443 通过 / 1 跳过 / 0 失败。\n- APK：`versionName=A3.7.75`，`versionCode=30775`，v2 签名通过，证书 SHA-256 与 A3.7.74 一致。\n- 功能逻辑、接口、校验规则未改动，只改页面文案与提示。\n\n## 边界\n\n- 屏幕仍是 27×5 单色点阵，只支持英文、数字、符号与 `℃`，不支持中文上屏，也不提供实时镜像。"
+}
