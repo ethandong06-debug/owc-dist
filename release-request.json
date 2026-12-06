@@ -1,15 +1,15 @@
 {
-  "version": "A3.7.71",
-  "version_code": 30771,
-  "tag": "A3.7.71",
-  "apk_url": "https://aka.doubaocdn.com/s/Hh43uqrlqx",
-  "download_url": "https://aka.doubaocdn.com/s/Hh43uqrlqx",
-  "asset_name": "OpenWrt-Console-A3.7.71-arm64.apk",
-  "sha256": "65fe927448efc2475974f0fdcef532085ed02ea8310ccc74e2c08da4c50bef9a",
+  "version": "A3.7.72",
+  "version_code": 30772,
+  "tag": "A3.7.72",
+  "apk_url": "https://aka.doubaocdn.com/s/uENcSVj4PB",
+  "download_url": "https://aka.doubaocdn.com/s/uENcSVj4PB",
+  "asset_name": "OpenWrt-Console-A3.7.72-arm64.apk",
+  "sha256": "3231e417da3f401223d72ff5437f9ecf38b3a97c204546e36ee95d8a77dce0c1",
   "size": 30303641,
-  "signature": "4AbSWwlhlJcoppRh2i7TtV7N55Lxc7ujoeusWgO1lYR1V5bujSg0Lw11RrzaX7Z5NuD+lhBgoinj82aW90A1Bw==",
+  "signature": "DzTaNF4YiY54lMBgHpiqTA31NN30TtV2Mhtg/RQrPAdSJ7PS58LKDAxAAZAy/M4Ibf379PyXKrrawR6GbThqDw==",
   "mirror_urls": [
-    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.71/OpenWrt-Console-A3.7.71-arm64.apk"
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.72/OpenWrt-Console-A3.7.72-arm64.apk"
   ],
-  "notes": "# A3.7.71 / 30771 — 安装器执行改用 exec 通道\n\n- 版本：`A3.7.71 / 30771`\n- 配套后端：`H3.4.36`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 这次日志暴露的问题\n\nA3.7.70 已能稳定上传两个文本文件，但 `执行 install-backend-v3.sh` 在 20ms 内返回 `rc=-1`，而紧接着的 `chmod`、回读清单都成功，说明 SSH 没有断，是 shell 标记通道在安装脚本这种“脚本可能提前退出/长时间运行”的命令上丢了结束标记。安装器实际没有跑起来。\n\n## 修复\n\n1. **安装器改用 `ChannelExec`**：直接等远端退出码，不再依赖 shell 的 `__OWC_DONE__` 标记；脚本提前退出、长时间运行都不会把结果误判成 `rc=-1`。\n2. **执行异常自动重试**：exec 返回 `-1/-2` 时检查连接，断线先重连，再重试一次安装。\n3. **内置后端上传前重建 SSH 会话**，并把 SFTP 建链超时从 15 秒提到 30 秒，避免第三条 SFTP 通道报 `channel request: timeout`；仍失败则按原逻辑回退 CDN。\n\n## 验证\n\n- Flutter 全量测试：`440 passed / 1 skipped / 0 failed`。\n- APK：`versionName=A3.7.71`，`versionCode=30771`，签名证书与 A3.7.70 一致，可覆盖安装。\n- 未在第二台真机复测（构建机无法访问该 LAN）；请安装后重试「上传并安装 V3 后端」。\n\n## 注意\n\n- 内置一键安装后端仍是 `H3.4.35`；第二台首次装完是 H3.4.35，可在 App 的后端更新里升到 H3.4.36。\n- 第一台已经是 H3.4.36，不要对它点「一键安装」。"
+  "notes": "# A3.7.72 / 30772 — V3 登录改走 8443\n\n- 版本：`A3.7.72 / 30772`\n- 配套后端：`H3.4.35+`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 修复\n\n第二台路由器安装完 V3 后端后，登录页报「路由器 3 秒内没有响应」。旧版 App 在登录前先用 80/443 的 `/ubus` 做 3 秒预检，预检失败就直接挡住 8443 的 V3 后端。\n\n本版改为：\n\n1. **V3 登录走 `https://host:8443/api/v1/auth/login`**，直接用后端返回的 ubus session，不再把 80 端口当登录前置条件。\n2. **V3 跳过 `/ubus` 预检**，由 8443 的 `/health` 和登录接口给出真实结果；账号密码错误仍会明确报「登录失败」。\n3. **旧后端 8088 回退**保留：没有新登录端点的老后端仍走 80 的 `/ubus`。\n\n## 验证\n\n- Flutter 全量测试：`440 passed / 1 skipped / 0 failed`。\n- APK：`versionName=A3.7.72`，`versionCode=30772`，签名证书与 A3.7.71 一致，可覆盖安装。\n- 未在第二台真机复测；请安装后直接用 `192.168.10.10` 连接。\n\n## 注意\n\n- 若 8443 也不可达，错误会明确指向 8443，而不再误报 80 端口。此时请确认手机连的是第二台路由器的 LAN，且该机 8443 已监听。\n- 第一台已经是 H3.4.36，不要对它点「一键安装」。"
 }
