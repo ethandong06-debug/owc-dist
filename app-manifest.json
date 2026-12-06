@@ -1,12 +1,12 @@
 {
-  "version": "A3.7.72",
-  "version_code": 30772,
-  "url": "https://aka.doubaocdn.com/s/uENcSVj4PB",
-  "sha256": "3231e417da3f401223d72ff5437f9ecf38b3a97c204546e36ee95d8a77dce0c1",
-  "size": 30303641,
-  "signature": "DzTaNF4YiY54lMBgHpiqTA31NN30TtV2Mhtg/RQrPAdSJ7PS58LKDAxAAZAy/M4Ibf379PyXKrrawR6GbThqDw==",
-  "notes": "# A3.7.72 / 30772 — V3 登录改走 8443\n\n- 版本：`A3.7.72 / 30772`\n- 配套后端：`H3.4.35+`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 修复\n\n第二台路由器安装完 V3 后端后，登录页报「路由器 3 秒内没有响应」。旧版 App 在登录前先用 80/443 的 `/ubus` 做 3 秒预检，预检失败就直接挡住 8443 的 V3 后端。\n\n本版改为：\n\n1. **V3 登录走 `https://host:8443/api/v1/auth/login`**，直接用后端返回的 ubus session，不再把 80 端口当登录前置条件。\n2. **V3 跳过 `/ubus` 预检**，由 8443 的 `/health` 和登录接口给出真实结果；账号密码错误仍会明确报「登录失败」。\n3. **旧后端 8088 回退**保留：没有新登录端点的老后端仍走 80 的 `/ubus`。\n\n## 验证\n\n- Flutter 全量测试：`440 passed / 1 skipped / 0 failed`。\n- APK：`versionName=A3.7.72`，`versionCode=30772`，签名证书与 A3.7.71 一致，可覆盖安装。\n- 未在第二台真机复测；请安装后直接用 `192.168.10.10` 连接。\n\n## 注意\n\n- 若 8443 也不可达，错误会明确指向 8443，而不再误报 80 端口。此时请确认手机连的是第二台路由器的 LAN，且该机 8443 已监听。\n- 第一台已经是 H3.4.36，不要对它点「一键安装」。",
+  "version": "A3.7.74",
+  "version_code": 30774,
+  "url": "https://aka.doubaocdn.com/s/iXkgbT1lBG",
+  "sha256": "4822394b5ed8e4dbcf6677785af80b03a49f6f64a3656f7275475704362be133",
+  "size": 30434713,
+  "signature": "+y9Cwfb1hgS5/1izXrno3N7D9sjNFDmEY751V0cRkpj+EEqHPuXLFfY3SFdTfVgMgYGr2GjtgGDYUDjQCjRqDA==",
+  "notes": "# A3.7.74 / 30774 — 雅典娜屏幕控制\n\n- 版本：`A3.7.74 / 30774`\n- 配套后端：`H3.4.37+`（屏幕 API 从 H3.4.37 开始提供）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 新增\n\n1. **「高级运维 → 雅典娜屏幕」**：只有后端返回 `screen.supported=true` 时显示，旧后端不会出现空入口。\n2. **屏幕状态卡**：运行状态、PID、控制口、PONG、v1/v2 驱动与版本；支持启动、重启、停止服务。\n3. **即时控制**：亮度 0–7、熄屏/唤醒/切换/下一频道/回首页/PING，以及 1–32 字符 ASCII 临时文字。\n4. **轮播编排**：多频道（1–8）与单模式；从后端目录选择时间、天气、系统、网络、内容、工具、MQTT 等模块，编辑参数、时长、排序、增删频道。\n5. **数据源与侧边灯**：网口、天气源/格式/城市、心知 Key、温度传感器与告警、WAN IP/HTTP/股票 URL、四路侧边灯开关。\n6. **高级项**：夜间亮度与时段、定时休眠、GPIO 后端/base/按键、控制口 0/8377、MQTT broker/topic/user/password。\n7. **安全边界**：MQTT 密码和心知 Key 只写不回显；清空需显式开关；所有写入由后端二次校验，失败自动回滚旧配置。\n8. **v1 兼容**：旧 athena-led 仍可读取和修改基础模式、亮度、刷新间隔、自定义文字、URL、温度传感器；修复旧版自定义文字与温度传感器被默认值覆盖的问题。\n\n## 验证\n\n- Go：`go test ./...` 全部通过；新增 5 个 screen 单元测试 + 1 个 HTTP API 测试。\n- Flutter：`flutter analyze` 0 error / 0 warning；`flutter test` 443 通过 / 1 跳过 / 0 失败。\n- APK：`versionName=A3.7.74`，`versionCode=30774`，v2 签名通过，证书与 A3.7.73 一致，可覆盖安装。\n- 后端：`H3.4.37` arm64 包已生成，`--version` 与 `--selftest` 通过。\n\n## 边界\n\n- 屏幕是 27×5 单色点阵，整屏 135 像素；没有 framebuffer 读回，因此**不提供实时镜像**。\n- 字库只有 ASCII、符号与 `℃`；**不支持中文上屏**，临时文字仅接受 ASCII。\n- 本版没有在雅典娜真机上安装 H3.4.37；屏幕 API 已在单测和 HTTP 测试中验证。升级后端后再打开页面。\n\n## 升级顺序\n\n1. 先安装/更新后端到 `H3.4.37`（App 更新卡或后端包）。\n2. 再安装 `A3.7.74`，重新连接后进入「高级运维 → 雅典娜屏幕」。\n3. 若入口不显示，确认 `/api/v1/capabilities` 的 `screen.supported` 为 `true`，并重新登录刷新能力缓存。",
   "mirror_urls": [
-    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.72/OpenWrt-Console-A3.7.72-arm64.apk"
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.74/OpenWrt-Console-A3.7.74-arm64.apk"
   ]
 }
