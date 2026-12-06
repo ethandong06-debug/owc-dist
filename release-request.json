@@ -1,0 +1,15 @@
+{
+  "version": "A3.7.70",
+  "version_code": 30770,
+  "tag": "A3.7.70",
+  "apk_url": "https://aka.doubaocdn.com/s/UO8lwUq1Ho",
+  "download_url": "https://aka.doubaocdn.com/s/UO8lwUq1Ho",
+  "asset_name": "OpenWrt-Console-A3.7.70-arm64.apk",
+  "sha256": "33279fb32bd9a86eb56a515c1e6b740b09b3b713202b93981820accffca01e64",
+  "size": 30303641,
+  "signature": "wgzm1lMeokUui2/wy95RObxfnhgJF/N56ThcITKsGJL+wdD9QL5wZIB+HHRPsCm6kTPSguLXOsPSpkuvu84eCQ==",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.70/OpenWrt-Console-A3.7.70-arm64.apk"
+  ],
+  "notes": "# A3.7.70 / 30770 — 第二台路由器 SSH 会话断开修复\n\n- 版本：`A3.7.70 / 30770`\n- 配套后端：`H3.4.36`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 这次截图暴露的真实问题\n\nA3.7.69 已能把两个文本文件用 SFTP 整文件上传，但日志显示：`config/backend-versions.env` 上传成功后，紧接着的 `md5sum` 校验让整条 SSH session 变成 `session is down`，后续二进制上传、设权限、执行安装全部失败。不是密码或指纹问题，是路由器在 SFTP 通道结束后立刻再开 shell 通道时把整个连接断掉。\n\n## 修复\n\n1. **SFTP 上传后用同一通道 `lstat` 核对大小**，不再另开 shell 跑 `md5sum`/`wc`，从源头避免“上传成功、校验把 session 弄死”。\n2. **自动重连**：每次上传前、设权限前、执行安装前都检查 session；断开就重连，最多 3 次，并用首次连接的主机指纹校验。\n3. **断线重试**：上传、`chmod`、安装器执行遇到断线会重连后重试一次；安装阶段断线重连后会重新执行安装脚本。\n\n## 验证\n\n- Flutter 全量测试：`440 passed / 1 skipped / 0 failed`。\n- APK：`versionName=A3.7.70`，`versionCode=30770`，签名证书与 A3.7.69 一致，可覆盖安装。\n- 未在第二台真机复测（构建机无法访问该 LAN）；请安装后重试「上传并安装 V3 后端」。\n\n## 注意\n\n- 内置一键安装后端仍是 `H3.4.35`；第二台首次装完是 H3.4.35，可在 App 的后端更新里升到 H3.4.36。\n- 第一台已经是 H3.4.36，不要对它点「一键安装」。"
+}
