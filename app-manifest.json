@@ -1,9 +1,12 @@
 {
-  "version": "A3.7.68",
-  "version_code": 30768,
-  "url": "https://aka.doubaocdn.com/s/EcJfTwH4IJ",
-  "sha256": "3261612178a2e979d8b3762d2bb371bdd55623d7cfe797a5e022066195903e13",
-  "size": 30303641,
-  "signature": "yErFEGIy8vPY/trW8oFg6cXX+gBBVwrkmP/uyN3zYBjynoo5i9YEylgHTPjoSk0ugXmVbKXe+B3C8YjmnieOAg==",
-  "notes": "# A3.7.68 / 30768 — 第二台路由器首次安装修复\n\n- 版本：`A3.7.68 / 30768`\n- 配套后端：`H3.4.36`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 修复\n\n1. **同 LAN IP 的第二台路由器首次 SSH 安装**：不再复用第一台保存在旧全局键里的 SSH 主机密钥。每台路由器只读自己档案里的 SSH 指纹；没有就重新弹首次信任，不会误报「主机密钥已变化」。\n2. **V2/V3 证书指纹同样按档案隔离**：第二台首次连接不会拿第一台的旧指纹去硬匹配。没有保存指纹时按首次信任流程确认。\n3. 多路由器列表、证书指纹一键更新、系统页连接指纹/SPKI 拆分、SSH 指纹清除，与 A3.7.67 相同。\n\n## 首次安装第二台的操作\n\n1. 手机先连到第二台路由器的 LAN（或对应隧道）。\n2. 「我的路由器」→ 添加第二台 → 选中/切换到它，回到登录页。\n3. 展开「SSH 安装 V3 后端」，填第二台的地址、SSH 账号和密码，确认 SSH 主机密钥。\n4. 安装完成后用 HTTPS 连接，首次会再确认一次 V3 证书指纹。\n\n## 验证\n\n- Flutter 全量测试：`440 passed / 1 skipped / 0 failed`。\n- APK：`versionName=A3.7.68`，`versionCode=30768`，签名证书与 A3.7.67 一致。\n- 仍未做双真机同时在线验证；V1 同一时间只保持一台在线。\n\n## 注意\n\n- 内置一键安装后端仍是 `H3.4.35`；第二台首次装完是 H3.4.35，可在 App 的后端更新里升到 H3.4.36。第一台已经是 H3.4.36，不要对它点「一键安装」。"
+  "version": "A3.7.69",
+  "version_code": 30769,
+  "url": "https://aka.doubaocdn.com/s/6ZH82d63VE",
+  "sha256": "f81b81ac1d0896c385a858b2eab93efa54f3392f228f1760a0414f26eaa1cf56",
+  "size": 30303645,
+  "signature": "CpSj5mvzDlnz1k2mKejIhb+10Xu0ylXN9iI7xrtUw4gubSino3BUOAkGH2JJRj3wdTBclOyUYVPReT+ztyhxDg==",
+  "notes": "# A3.7.69 / 30769 — 第二台路由器底座上传修复\n\n- 版本：`A3.7.69 / 30769`\n- 配套后端：`H3.4.36`（本版不改后端）\n- 日期：2026-12-06\n- 类型：arm64 签名 APK\n\n## 修复\n\n1. **底座安装器上传不再逐段 printf**：`BootstrapDeployer` 现在优先整文件 SFTP 上传；没有 `sftp-server` 时用 SSH `cat` 一次写入；两者都不可用才回退原来的 96 字节分片。\n2. 原因：`install-backend-v3.sh` 16 KB、`backend-versions.env` 22 KB，原实现会拆成约 50 条 `printf` 命令。路由器 shell 通道偶发在 7–40 ms 内提前关闭，单条返回 `rc=-1`，整次安装就报「底座文件上传不完整」。SFTP/cat 把几十条命令压成 1 条，绕开该竞态。\n3. 远端 `md5sum`/`wc` 校验工具不可用时，不再把已成功的 SFTP/cat 上传误判为失败。\n\n## 验证\n\n- Flutter 全量测试：`440 passed / 1 skipped / 0 failed`。\n- APK：`versionName=A3.7.69`，`versionCode=30769`，签名证书与 A3.7.68 一致，可覆盖安装。\n- 未在第二台真机上复测（构建机无法访问该 LAN）；请安装后重试「上传并安装 V3 后端」。\n\n## 注意\n\n- 内置一键安装后端仍是 `H3.4.35`；第二台首次装完是 H3.4.35，可在 App 的后端更新里升到 H3.4.36。\n- 第一台已经是 H3.4.36，不要对它点「一键安装」。",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.69/OpenWrt-Console-A3.7.69-arm64.apk"
+  ]
 }
