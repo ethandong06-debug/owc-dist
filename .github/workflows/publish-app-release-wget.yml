@@ -1,0 +1,79 @@
+name: publish-app-release-wget
+
+on:
+  push:
+    paths:
+      - release-fix-trigger.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-app-release-wget
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read trigger
+        run: |
+          python3 - <<'PY'
+          import json, os
+          r = json.load(open('release-fix-trigger.json', encoding='utf-8'))
+          required = ['version', 'tag', 'apk_url', 'asset_name', 'sha256', 'size']
+          missing = [k for k in required if k not in r]
+          if missing:
+              raise SystemExit('missing fields: ' + ', '.join(missing))
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as f:
+              for k in required:
+                  f.write(f"{k.upper()}={r[k]}\n")
+          PY
+
+      - name: Download APK with wget
+        run: |
+          set -euo pipefail
+          rm -f "$ASSET_NAME"
+          wget --no-check-certificate --timeout=30 --tries=3 --waitretry=3 \
+            -O "$ASSET_NAME" "$APK_URL"
+          echo "$SHA256  $ASSET_NAME" | sha256sum -c -
+          test "$(stat -c%s "$ASSET_NAME")" = "$SIZE"
+
+      - name: Build release notes from manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          m = json.load(open('app-manifest.json', encoding='utf-8'))
+          if m['version'] != __import__('os').environ['VERSION']:
+              raise SystemExit(f"manifest version {m['version']} != {__import__('os').environ['VERSION']}")
+          open('release-notes.txt', 'w', encoding='utf-8').write(m['notes'] + '\n')
+          PY
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $TAG already exists; refusing to overwrite" >&2
+            exit 1
+          fi
+          gh release create "$TAG" "$ASSET_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "OWC App $VERSION" \
+            --notes-file release-notes.txt
+          gh release upload "$TAG" app-manifest.json \
+            --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Close trigger
+        run: |
+          set -euo pipefail
+          git config user.name "owc-release-bot"
+          git config user.email "owc-release-bot@users.noreply.github.com"
+          git rm -f release-fix-trigger.json
+          git commit -m "release: $VERSION wget fallback [skip publish]"
+          git push
