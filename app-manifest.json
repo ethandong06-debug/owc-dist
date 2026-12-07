@@ -1,12 +1,10 @@
 {
-  "version": "A3.7.76",
-  "version_code": 30776,
-  "url": "https://aka.doubaocdn.com/s/Cbz32IpyMW",
-  "sha256": "f0341fc6416c5e1c0d24cc4c4510ad03001ccbe230adeca73a4e1ea5725ecd0e",
-  "size": 30469885,
-  "signature": "hfNdeTEGtA6Pa2pkutAY0MCOM/MBh56XGOQs7IEtAyD8LKt18k6RL5wUBZLq1Jwl278kPLw1gOgKGERLTytqBw==",
-  "notes": "# A3.7.76 / 30776 — 默认关闭自动检查更新，主壳减少重建\n\n- 版本：`A3.7.76 / 30776`\n- 配套后端：`H3.4.38`\n- 日期：2026-12-07\n- 类型：arm64 签名 APK\n\n## 优化\n\n1. App「启动时自动检查更新」默认值从开启改为关闭，设置页文案同步为“默认关闭；开启后最多每 24 小时静默检查一次”。更新页的手动检查不受影响。\n2. 主壳把连接横幅、刷新进度、同步条从整个 `Column` 的 `AnimatedBuilder` 中拆出，单独订阅 `AppState`；`PageView` 不再跟着设备、策略、历史通知重建。\n3. App 内置后端升级到 `H3.4.38`，首次安装不再先装旧包再 OTA。\n4. 版本号在登录页、设置页、关于页继续可见。\n\n## 验证\n\n- `flutter analyze`：0 error / 0 warning（209 条既有 info）。\n- `flutter test`：443 通过 / 1 跳过 / 0 失败。\n- APK：`versionName=A3.7.76`，`versionCode=30776`，v2 签名通过，证书 SHA-256 `1ef357a746fee826f7bf646d7c7783b88a4ab6ed9e8a266b1e8abf9127d039a3`。\n- 已解包确认 APK 内含 `assets/.../OWC-V3-backend-H3.4.38-arm64.bin` 与 `backend-versions.env`。\n\n## 边界\n\n- 老设备如果本地已经存过 `app_update_auto_check=true`，仍会保持开启；需要在设置里手动关一次。",
-  "mirror_urls": [
-    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.76/OpenWrt-Console-A3.7.76-arm64.apk"
-  ]
+  "version": "A3.7.77",
+  "version_code": 30777,
+  "url": "https://aka.doubaocdn.com/s/y5cqaXJ8OH",
+  "sha256": "6bc4770501175fb55c2dcf9e2d0f884afc9cae64fecb33209f4e3d22ba8bf452",
+  "size": 30471001,
+  "signature": "EJ7NW2/l4MMTz2tAYCeMYspUGugiAL7OhldaY+PqF7VsEKCxkElqtV7u1ra5ch9L4afEKh4g5E+2WlUamnBvAQ==",
+  "notes": "# A3.7.77 / 30777 — 内置后端升级 H3.4.39\n\n- 版本：`A3.7.77 / 30777`\n- 配套后端：`H3.4.39`\n- 日期：2026-12-07\n- 类型：arm64 签名 APK\n\n## 改动\n\n1. App 内置后端升级到 `H3.4.39`：首次安装直接带 cron / 流量卸载回滚错误上报，不再先装旧包再 OTA。\n2. 保留 `A3.7.76` 的默认关闭自动检查更新、主壳减少重建、登录页/设置页/关于页版本号可见。\n3. `backend-versions.env` 推荐版本与最大测试版本同步到 `H3.4.39`，安装器新增 `H3.4.39` 分支。\n\n## 验证\n\n- `flutter analyze`：0 error / 0 warning（209 条既有 info）。\n- `flutter test`：443 通过 / 1 跳过 / 0 失败。\n- 内置包：`OWC-V3-backend-H3.4.39-arm64.bin`，gzip 后 3,291,089 B，SHA-256 `b30de28ca0b3dc5ede8287491f439419596add3f67d10ca4e0015e7ff9b53c72`。\n- OTA 包：`OWC-V3-backend-H3.4.39-arm64.tar.gz`，3,310,953 B，SHA-256 `6bd5f4d69a1f51c054e45e171bbc8dc5e9485bfa4de6d5561a06de811a493cf8`。\n\n## 边界\n\n- 未在 Android 真机安装本版；升级前保留 A3.7.76 可回滚。\n- 未在雅典娜真机执行 H3.4.39 OTA。",
+  "mirror_urls": []
 }
