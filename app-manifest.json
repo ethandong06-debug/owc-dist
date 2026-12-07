@@ -1,10 +1,12 @@
 {
   "version": "A3.7.77",
   "version_code": 30777,
-  "url": "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.23/OpenWrt-Console-A3.7.23-arm64.apk",
+  "url": "https://aka.doubaocdn.com/s/y5cqaXJ8OH",
   "sha256": "6bc4770501175fb55c2dcf9e2d0f884afc9cae64fecb33209f4e3d22ba8bf452",
   "size": 30471001,
   "signature": "EJ7NW2/l4MMTz2tAYCeMYspUGugiAL7OhldaY+PqF7VsEKCxkElqtV7u1ra5ch9L4afEKh4g5E+2WlUamnBvAQ==",
   "notes": "# A3.7.77 / 30777 — 内置后端升级 H3.4.39\n\n- 版本：`A3.7.77 / 30777`\n- 配套后端：`H3.4.39`\n- 日期：2026-12-07\n- 类型：arm64 签名 APK\n\n## 改动\n\n1. App 内置后端升级到 `H3.4.39`：首次安装直接带 cron / 流量卸载回滚错误上报，不再先装旧包再 OTA。\n2. 保留 `A3.7.76` 的默认关闭自动检查更新、主壳减少重建、登录页/设置页/关于页版本号可见。\n3. `backend-versions.env` 推荐版本与最大测试版本同步到 `H3.4.39`，安装器新增 `H3.4.39` 分支。\n\n## 验证\n\n- `flutter analyze`：0 error / 0 warning（209 条既有 info）。\n- `flutter test`：443 通过 / 1 跳过 / 0 失败。\n- 内置包：`OWC-V3-backend-H3.4.39-arm64.bin`，gzip 后 3,291,089 B，SHA-256 `b30de28ca0b3dc5ede8287491f439419596add3f67d10ca4e0015e7ff9b53c72`。\n- OTA 包：`OWC-V3-backend-H3.4.39-arm64.tar.gz`，3,310,953 B，SHA-256 `6bd5f4d69a1f51c054e45e171bbc8dc5e9485bfa4de6d5561a06de811a493cf8`。\n\n## 边界\n\n- 未在 Android 真机安装本版；升级前保留 A3.7.76 可回滚。\n- 未在雅典娜真机执行 H3.4.39 OTA。",
-  "mirror_urls": []
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A3.7.77/OpenWrt-Console-A3.7.77-arm64.apk"
+  ]
 }
