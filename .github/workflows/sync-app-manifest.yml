@@ -1,0 +1,60 @@
+name: sync-app-manifest
+
+on:
+  push:
+    paths:
+      - sync-app-manifest-trigger.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-app-manifest
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read tag
+        run: |
+          python3 - <<'PY'
+          import json, os
+          r = json.load(open('sync-app-manifest-trigger.json', encoding='utf-8'))
+          if not r.get('tag'):
+              raise SystemExit('tag required')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as f:
+              f.write(f"TAG={r['tag']}\n")
+          PY
+
+      - name: Verify manifest
+        run: |
+          python3 - <<'PY'
+          import json, os
+          m = json.load(open('app-manifest.json', encoding='utf-8'))
+          tag = os.environ['TAG']
+          if m['version'] != tag:
+              raise SystemExit(f"manifest version {m['version']} != {tag}")
+          if not m['url'].startswith('https://'):
+              raise SystemExit('manifest url must be https')
+          print(m['version'], m['url'], m.get('mirror_urls'))
+          PY
+
+      - name: Upload manifest asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" app-manifest.json --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Close trigger
+        run: |
+          set -euo pipefail
+          git config user.name "owc-release-bot"
+          git config user.email "owc-release-bot@users.noreply.github.com"
+          git rm -f sync-app-manifest-trigger.json
+          git commit -m "release: sync $TAG manifest [skip publish]"
+          git push
