@@ -18,6 +18,17 @@ https://raw.githubusercontent.com/ethandong06-debug/owc-dist/main/app-manifest.j
 
 App 先校验清单的 Ed25519 签名，再下载 APK 并校验 SHA256 与大小；最后交给 Android 系统安装器，由用户确认安装。
 
+## 最新版本
+
+- 版本：`A4.1.3 / 41003`
+- 配套后端：`OWC V4.1.4`
+- 发布页：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.3
+- 签名清单：https://github.com/ethandong06-debug/owc-dist/releases/latest/download/app-manifest.json
+- CDN：https://aka.doubaocdn.com/s/wTUfGvkjZw
+- 飞书：https://my.feishu.cn/file/BmYxb9N05oHspIxeGY8cSMeHnDE
+
+旧中间版本 `A4.1.1` 已标记为【已废弃】，不要与新版本混用。升级与回滚都以 `latest` 清单或明确版本的签名清单为准。
+
 ## 每个 Release 的资产
 
 - `OpenWrt-Console-<版本>-arm64.apk` — 已签名的 arm64 安装包
