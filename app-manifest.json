@@ -1,12 +1,12 @@
 {
-  "version": "A4.1.2",
-  "version_code": 41002,
-  "url": "https://aka.doubaocdn.com/s/U8UmTYBEPV",
-  "sha256": "b5f0c81af9d5c95b979007cc27031495b3b71d31af6bdcb863c2cee4bdf70f87",
-  "size": 30602945,
-  "signature": "FNc0MtNylF9thzipcMdYqgr3nqJElTeJ7bYUou6gIg/Kuw4GYgZnqoWctSb7OMpQNurL3isdZx508/PQDur+Dw==",
-  "notes": "# A4.1.2 / 41002 — OWC V4 白名单与数据链路收口\n\n- 版本：`A4.1.2 / 41002`\n- 配套后端：`OWC V4.1.3`\n- 日期：2026-12-09\n- 类型：arm64 签名 APK\n- APK：`OWC V4-A4.1.2-arm64.apk`\n- 大小：30,602,945 B\n- SHA-256：`b5f0c81af9d5c95b979007cc27031495b3b71d31af6bdcb863c2cee4bdf70f87`\n- 签名证书 SHA-256：`1ef357a746fee826f7bf646d7c7783b88a4ab6ed9e8a266b1e8abf9127d039a3`\n\n## 主要变化\n\n- 策略页新增白名单模式开关、允许设备列表、添加/移除入口；开启前强制至少一台设备，空名单会直接提示而不会发写请求。\n- 白名单开启时页面明确提示“未列出的 LAN 设备无法访问 WAN”，并说明管理/LAN 访问不受影响。\n- 漂移修复会重放黑名单、时间窗、白名单设备并恢复白名单开关；清空策略的确认文案包含三类规则数量。\n- 4.1.1 的 WireGuard 一键隧道、审计页、LAN DHCP、WAN 速率、DDNS 状态、自愈提示全部保留。\n- 顶栏与设置页显示 `A4.1.2 / 41002`；雅典娜屏幕页按用户要求本轮不改。\n\n## 验证\n\n```bash\nflutter analyze --no-pub   # 0 error / 0 warning / 220 info\nflutter test --no-pub      # 463 通过 / 1 跳过 / 0 失败\n```\n\n- APK：`com.jason.openwrtconsole.v4`，`versionName=4.1.2`，`versionCode=41002`，`application-label=OWC V4`，`native-code=arm64-v8a`，`apksigner verify` 通过。\n- 未做真实路由器现场验收；VM 无 `/etc/config`、无 `wg`、无 ubus。\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/U8UmTYBEPV\n- 飞书：https://my.feishu.cn/file/H9KabQQfKo68rkxofrjcxplMnTh\n- GitHub Release：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.2\n",
+  "version": "A4.1.3",
+  "version_code": 41003,
+  "url": "https://aka.doubaocdn.com/s/wTUfGvkjZw",
+  "sha256": "e7afacd13e3d5e17cfc8fdf05ef2c12cd1125478bf74e68a4ca714a387678101",
+  "size": 30668481,
+  "signature": "FMW1ZJGPR1hmHXfDrYeVqS3/aJ1HrruSJP+IFHcDDqjjnh/ixTbKWh0Y9E6ZPq2B8nO+2FrL4qh7E2mSZ7vYCQ==",
+  "notes": "# App A4.1.3 / 41003\n\n- 版本：`A4.1.3 / 41003`\n- 配套后端：`OWC V4.1.4`\n- 日期：2026-12-09\n- 类型：arm64 签名 APK\n- APK：`OWC V4-A4.1.3-arm64.apk`\n- 大小：30,668,481 B\n- SHA-256：`e7afacd13e3d5e17cfc8fdf05ef2c12cd1125478bf74e68a4ca714a387678101`\n- 签名证书 SHA-256：`1ef357a746fee826f7bf646d7c7783b88a4ab6ed9e8a266b1e8abf9127d039a3`\n\n## 主要变化\n\n- 策略白名单说明覆盖 LAN 与访客网络；新增 `nft 规则 n/64 · zone` 预算胶囊，预算不足时禁用添加并提示。\n- 自愈页新增最近 5 份备份卡，支持单份恢复与二次确认；`network` 恢复提示需要重启。\n- 自愈延迟文案与后端一致：保存后延迟 2 秒后台重启 dropbear。\n- 审计页标注 `/etc/owc/v4/events.jsonl`（4 MB 轮转，保留 1 份归档）。\n- 补白名单开关、添加/移除、规则预算上限三个 widget 测试。\n\n## 验证\n\n- `flutter test --no-pub`：467 passed / 1 skipped / 0 failed。\n- `flutter analyze --no-pub`：0 error / 0 warning，221 info（既有风格与弃用提示）。\n- APK：`com.jason.openwrtconsole.v4`，`versionName=4.1.3`，`versionCode=41003`，`apksigner verify` 通过。\n- 未做真实路由器现场验收。\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/wTUfGvkjZw\n- 飞书：https://my.feishu.cn/file/BmYxb9N05oHspIxeGY8cSMeHnDE\n- GitHub Release：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.3\n",
   "mirror_urls": [
-    "https://my.feishu.cn/file/H9KabQQfKo68rkxofrjcxplMnTh"
+    "https://my.feishu.cn/file/BmYxb9N05oHspIxeGY8cSMeHnDE"
   ]
 }
