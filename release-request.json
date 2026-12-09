@@ -1,0 +1,12 @@
+{
+  "version": "A4.1.6",
+  "version_code": 41006,
+  "tag": "A4.1.6",
+  "apk_url": "https://aka.doubaocdn.com/s/2ZWhXItxks",
+  "download_url": "https://aka.doubaocdn.com/s/2ZWhXItxks",
+  "asset_name": "OWC-V4-A4.1.6-arm64.apk",
+  "sha256": "e5e2af49352970607e3accf4806fc2767949e38b1ea8a52d0965517be14a6ca3",
+  "size": 32183361,
+  "signature": "gX9eqGmUjRZurYZaCWm8IUONVoGdubpW2O7ohx9VjhZIwz6KhSuUlisTM81K1m0f6j8f458aO3RA0zzom997CQ==",
+  "notes": "# A4.1.6 / 41006 — 修复内置 V4 后端包加载失败\n\n- 版本：`A4.1.6 / 41006`\n- 配套后端：`V4 4.1.4`（不变）\n- 日期：2026-12-09\n- 类型：arm64 签名 APK\n\n## 根因\n\nAndroid AAPT 在打包 assets 时，会把以 `.gz` 结尾的文件自动解压并去掉 `.gz` 后缀。APK 里实际存在的是 `assets/.../owc-v4-4.1.4-arm64.tar`，而 App 按 `assets/.../owc-v4-4.1.4-arm64.tar.gz` 加载，所以首次安装直接报 `Unable to load asset`。\n\n## 修复\n\n- 内置包改名为 `owc-v4-4.1.4-arm64.tar.gz.bin`，保留 gzip 原始字节，AAPT 不再改写。\n- 远端写入名仍为 `backend/owc-v4-4.1.4-arm64.tar.gz`，安装脚本的 `tar -xzf` 不需要修改。\n- APK 内校验：资产存在，`1,516,158 B`，文件头 `1f8b`，`tar -tzf` 可正常列出 `owc-v4-4.1.4-arm64/bin/owcd-v4`。\n- 新增代码注释，防止后续把资产后缀改回 `.gz`。\n\n## 验证\n\n- Flutter 默认模式全量：`582 passed / 1 skipped / 0 failed`\n- Flutter `OWC_V4=true` 全量：`582 passed / 1 skipped / 0 failed`\n- `bootstrap_client_test`：V4 内置包加载通过，包长度 `1,516,158 B`\n- APK：`versionName=4.1.6`，`versionCode=41006`，arm64，签名证书 SHA-256 与 A4.1.3/A4.1.4/A4.1.5 一致，可覆盖安装\n- 本轮依据实机报错修复；建议覆盖安装 A4.1.6 后重新点“上传并安装 V4 后端”复测\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/2ZWhXItxks\n- SHA-256：`e5e2af49352970607e3accf4806fc2767949e38b1ea8a52d0965517be14a6ca3`\n"
+}
