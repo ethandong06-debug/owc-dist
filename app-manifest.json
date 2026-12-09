@@ -1,12 +1,9 @@
 {
-  "version": "A4.1.3",
-  "version_code": 41003,
-  "url": "https://aka.doubaocdn.com/s/wTUfGvkjZw",
-  "sha256": "e7afacd13e3d5e17cfc8fdf05ef2c12cd1125478bf74e68a4ca714a387678101",
-  "size": 30668481,
-  "signature": "FMW1ZJGPR1hmHXfDrYeVqS3/aJ1HrruSJP+IFHcDDqjjnh/ixTbKWh0Y9E6ZPq2B8nO+2FrL4qh7E2mSZ7vYCQ==",
-  "notes": "# App A4.1.3 / 41003\n\n- 版本：`A4.1.3 / 41003`\n- 配套后端：`OWC V4.1.4`\n- 日期：2026-12-09\n- 类型：arm64 签名 APK\n- APK：`OWC V4-A4.1.3-arm64.apk`\n- 大小：30,668,481 B\n- SHA-256：`e7afacd13e3d5e17cfc8fdf05ef2c12cd1125478bf74e68a4ca714a387678101`\n- 签名证书 SHA-256：`1ef357a746fee826f7bf646d7c7783b88a4ab6ed9e8a266b1e8abf9127d039a3`\n\n## 主要变化\n\n- 策略白名单说明覆盖 LAN 与访客网络；新增 `nft 规则 n/64 · zone` 预算胶囊，预算不足时禁用添加并提示。\n- 自愈页新增最近 5 份备份卡，支持单份恢复与二次确认；`network` 恢复提示需要重启。\n- 自愈延迟文案与后端一致：保存后延迟 2 秒后台重启 dropbear。\n- 审计页标注 `/etc/owc/v4/events.jsonl`（4 MB 轮转，保留 1 份归档）。\n- 补白名单开关、添加/移除、规则预算上限三个 widget 测试。\n\n## 验证\n\n- `flutter test --no-pub`：467 passed / 1 skipped / 0 failed。\n- `flutter analyze --no-pub`：0 error / 0 warning，221 info（既有风格与弃用提示）。\n- APK：`com.jason.openwrtconsole.v4`，`versionName=4.1.3`，`versionCode=41003`，`apksigner verify` 通过。\n- 未做真实路由器现场验收。\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/wTUfGvkjZw\n- 飞书：https://my.feishu.cn/file/BmYxb9N05oHspIxeGY8cSMeHnDE\n- GitHub Release：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.3\n",
-  "mirror_urls": [
-    "https://my.feishu.cn/file/BmYxb9N05oHspIxeGY8cSMeHnDE"
-  ]
+  "version": "A4.1.4",
+  "version_code": 41004,
+  "url": "https://aka.doubaocdn.com/s/hdPUrgObXQ",
+  "sha256": "5d58690835cc4ef81a9c68948154b1527344f5342554a5f16ff8a09946bf5360",
+  "size": 32185646,
+  "signature": "Ak2VXETWixRSoAxifjiG8g3bi7Ow1bkrnUm32IHOWaSSgLnDar5EV7NsSfYjm246RaRI/d8aPAJoUFbiENGhDA==",
+  "notes": "# A4.1.4 / 41004 — UI 全量收口与 V4 首次安装修复\n\n- 版本：`A4.1.4 / 41004`\n- 配套后端：`V4 4.1.4`（已内置到 APK，首次安装直接装 V4）\n- 日期：2026-12-09\n- 类型：arm64 签名 APK\n\n## 修复\n\n1. **V4 首次安装**：A4 App 不再内置 V3 后端；内置 `owc-v4-4.1.4-arm64.tar.gz` 和 V4 安装脚本，安装后轮询 9443 `/health`，失败明确报错。\n2. **连接页**：右上角渠道徽标按构建显示 V4，不再误显示 V3。\n3. **设备页**：筛选、排序、类型胶囊改为可换行，390 宽不再裁掉“类型”。\n4. **历史页**：指标胶囊单行排布，Y 轴短刻度，标题与采样点数分两行，避免窄屏裁切。\n5. **窄屏溢出**：SSH 登录区、访问策略时间窗、重启页头部、状态胶囊均已修复 320/390 宽溢出。\n6. **文案与空态**：审计无详情不再重复占位；依赖检查 V4 显示 `owcd-v4`；雅典娜屏幕未连接时不再出现“读取失败 + 重新检测”自相矛盾空态。\n7. **版本一致性**：设置、关于、依赖页统一显示 `A4.1.4 / 41004`，预览后端版本为 `4.1.4`。\n\n## 验证\n\n- Flutter 默认模式全量：`582 passed / 1 skipped / 0 failed`\n- Flutter `OWC_V4=true` 全量：`582 passed / 1 skipped / 0 failed`\n- APK：`versionName=4.1.4`，`versionCode=41004`，arm64，签名证书与 A4.1.3 一致，可覆盖安装。\n- 本轮未做 Android 真机端到端；V4 首次安装链路已完成代码、资产与构建级验证，建议在一台 OpenWrt 上复测首次安装。\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/hdPUrgObXQ\n- SHA-256：`5d58690835cc4ef81a9c68948154b1527344f5342554a5f16ff8a09946bf5360`\n"
 }
