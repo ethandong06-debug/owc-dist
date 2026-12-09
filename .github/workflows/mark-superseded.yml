@@ -1,0 +1,56 @@
+name: mark-superseded-releases
+
+on:
+  push:
+    paths:
+      - mark-superseded-trigger.json
+
+permissions:
+  contents: write
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark releases as superseded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          repo = os.environ['GITHUB_REPOSITORY']
+          data = json.load(open('mark-superseded-trigger.json', encoding='utf-8'))
+          for item in data['releases']:
+              tag = item['tag']
+              title = subprocess.check_output(
+                  ['gh', 'release', 'view', tag, '--repo', repo, '--json', 'name', '-q', '.name'],
+                  text=True,
+              ).strip()
+              body = subprocess.check_output(
+                  ['gh', 'release', 'view', tag, '--repo', repo, '--json', 'body', '-q', '.body'],
+                  text=True,
+              )
+              marker = (
+                  '> [!WARNING]\n'
+                  f'> 此版本已废弃，请勿与新版本混用。最新版本：{item["latest"]}\n'
+                  f'> 最新发布页：{item["latest_url"]}\n\n'
+              )
+              if not body.startswith('> [!WARNING]'):
+                  body = marker + body
+              subprocess.run(
+                  ['gh', 'release', 'edit', tag, '--repo', repo,
+                   '--title', f'【已废弃】{title}', '--notes', body],
+                  check=True,
+              )
+              print(f'marked {tag}')
+          PY
+      - name: Close trigger
+        run: |
+          set -euo pipefail
+          git config user.name "owc-release-bot"
+          git config user.email "owc-release-bot@users.noreply.github.com"
+          git rm -f mark-superseded-trigger.json
+          git commit -m "release: mark old versions superseded [skip publish]"
+          git push
