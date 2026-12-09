@@ -1,0 +1,15 @@
+{
+  "version": "A4.1.1",
+  "version_code": 41001,
+  "tag": "A4.1.1",
+  "apk_url": "https://aka.doubaocdn.com/s/m4ZswAC7Z3",
+  "asset_name": "OWC V4-A4.1.1-arm64.apk",
+  "sha256": "d2f7c059b600a84dfc2059aba9c1d2afa3b8c48c218644785b0333b22d792878",
+  "size": 30537409,
+  "signature": "v7VimzQAbYq0xBgzz+27MD5DAr4lsAjnYOwn0MybhmO3WfJ3HBwyuTsF++qut7qJqrqogpLQPtQ15cP0Z0zHAw==",
+  "notes": "# A4.1.1 / 41001 — OWC V4 隧道与数据链路修复\n\n- 版本：`A4.1.1 / 41001`\n- 配套后端：`OWC V4.1.2`\n- 日期：2026-12-09\n- 类型：arm64 签名 APK\n- APK：`OWC V4-A4.1.1-arm64.apk`\n- 大小：30,537,409 B\n- SHA-256：`d2f7c059b600a84dfc2059aba9c1d2afa3b8c48c218644785b0333b22d792878`\n- 签名证书 SHA-256：`1ef357a746fee826f7bf646d7c7783b88a4ab6ed9e8a266b1e8abf9127d039a3`\n\n## 主要变化\n\n- WireGuard 一键隧道：`wg.prepare` 改为提交本机公钥和 peer 名，读取后端返回的 `peer_id/server_pubkey/endpoint/address/allowed_ips/mtu`；`wg.get` 兼容 `interface/server_pubkey/running/applied` 字段。\n- 审计页改读 `/api/v4/audit` 的 `items`，不再误读系统日志的 `lines`。\n- 网络页 LAN DHCP 从 `dhcp` 包读取 `start/limit` 并计算起止地址；WAN 实时速率读取后端 `rx_rate/tx_rate`。\n- DDNS 状态读取 `ip/last_result/last_at`，不再只取空字段。\n- 自愈确认弹层明确提示会备份 dropbear/firewall/network、关闭 WAN SSH 放行并收紧 WAN input，远程 SSH 可能断开。\n- 端点为空时提示“WAN 无公网 IPv4，或为私网/CGNAT 且未配置 DDNS”，不再使用不可达地址建链。\n- 顶栏与设置页继续显示 `A4.1.1 / 41001`；雅典娜屏幕页按用户要求本轮不改。\n\n## 验证\n\n```bash\nflutter analyze --no-pub   # 0 error / 0 warning / 220 info\nflutter test --no-pub      # 463 通过 / 1 跳过 / 0 失败\n```\n\n- APK：`com.jason.openwrtconsole.v4`，`versionName=4.1.1`，`versionCode=41001`，`application-label=OWC V4`，`native-code=arm64-v8a`，`apksigner verify` 通过。\n- 未做真实路由器现场验收；VM 无 `/etc/config`、无 `wg`、无 ubus。\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/m4ZswAC7Z3\n- 飞书：https://my.feishu.cn/file/Cp5fbJNBVoefiixdZuWctgxcnPf\n- GitHub Release：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.1\n",
+  "download_url": "https://aka.doubaocdn.com/s/m4ZswAC7Z3",
+  "mirror_urls": [
+    "https://my.feishu.cn/file/Cp5fbJNBVoefiixdZuWctgxcnPf"
+  ]
+}
