@@ -32,7 +32,14 @@ App 先校验清单的 Ed25519 签名，再下载 APK 并校验 SHA256 与大小
 - SHA-256：`e7afacd13e3d5e17cfc8fdf05ef2c12cd1125478bf74e68a4ca714a387678101`
 - 大小：30,668,481 B
 
-## 全部版本
+## V3 全量归档
+
+V3 App 的 `A3.*` 正式版本已全部进入 GitHub Releases，共 **103 个 tag**。本次补档的 17 个版本（A3.2.1–A3.4.3、A3.7.1、A3.7.61–A3.7.73）均有独立说明和 APK。
+
+- 逐版本清单：https://github.com/ethandong06-debug/owc-console/blob/main/docs/releases/V3-GITHUB-ARCHIVE.md
+- V3 Release 列表：https://github.com/ethandong06-debug/owc-dist/releases
+
+## V4 全部版本
 
 | 版本 | 日期 | 配套后端 | 摘要 | 发布页 |
 |---|---|---|---|---|
