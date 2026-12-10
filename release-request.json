@@ -1,0 +1,12 @@
+{
+  "version": "A4.1.12",
+  "version_code": 41012,
+  "tag": "A4.1.12",
+  "apk_url": "https://aka.doubaocdn.com/s/x5uCDWrJP6",
+  "asset_name": "OWC V4-A4.1.12-arm64.apk",
+  "sha256": "185cea2a3202399fb8bff632e558682279030107209a9bcc657f4229c00d17de",
+  "size": 32184203,
+  "signature": "M6I6yujXBh9EnhR3MDNoFhLLniIbWsjW7IbSwmxhjndJpEDhMowxi4I2TzaIQCrkg1xjSEPYzsmyaRZ3ifCQBw==",
+  "notes": "设置 → 危险操作新增「一键清除后端与登录」：SSH 卸载 owcd-v4、清 OWC 远程隧道，再清空本机档案并回登录页；卸载失败不删本机登录。591 项测试通过。",
+  "mirror_urls": ["https://my.feishu.cn/file/CtrpbbowdoxI6SxoxLjcP0jPnYt"]
+}
