@@ -1,0 +1,15 @@
+{
+  "version": "A4.1.13",
+  "version_code": 41013,
+  "tag": "A4.1.13",
+  "apk_url": "https://aka.doubaocdn.com/s/sSuaDL9VPb",
+  "download_url": "https://aka.doubaocdn.com/s/sSuaDL9VPb",
+  "asset_name": "OWC V4-A4.1.13-arm64.apk",
+  "sha256": "1c01f167bc78cc3d1ba10612e7955784de1502c787c3ce1c306fb5b2c11d983e",
+  "size": 31087419,
+  "signature": "knpXZJQLMbs0usHOAE5jfq4QgPK/BH4zLIU4TmyOthN+RiAKHlds6FqdgZHvJEm0GUMOta9bLa8d1JcxzJxXBg==",
+  "notes": "内置 OWC V4.1.6：后端停止时先停事件监听、再拆 WireGuard 与 network.owcwg4；卸载脚本确认 owcd-v4 死亡后才删文件，失败以 3 退出并保留数据；首次安装生成基线与完整清理。591 项测试通过。",
+  "mirror_urls": [
+    "https://my.feishu.cn/file/W1UdbQeeWoHXWPx3KJMc0NdEnab"
+  ]
+}
