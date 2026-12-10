@@ -23,14 +23,14 @@ App 先校验清单的 Ed25519 签名，再下载 APK 并校验 SHA256 与大小
 
 ## 最新版本
 
-- 版本：`A4.1.13 / 41013`
+- 版本：`A4.1.14 / 41014`
 - 配套后端：`OWC V4.1.6`
-- 发布页：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.13
+- 发布页：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.14
 - 签名清单：https://github.com/ethandong06-debug/owc-dist/releases/latest/download/app-manifest.json
-- CDN：https://aka.doubaocdn.com/s/sSuaDL9VPb
-- 飞书：https://my.feishu.cn/file/W1UdbQeeWoHXWPx3KJMc0NdEnab
-- SHA-256：`1c01f167bc78cc3d1ba10612e7955784de1502c787c3ce1c306fb5b2c11d983e`
-- 大小：31,087,419 B
+- CDN：https://aka.doubaocdn.com/s/ZKEd3W1kU2
+- 飞书：https://my.feishu.cn/file/CrHlba1fcos2eaxMTomcswstnvf
+- SHA-256：`f984408cce9eee6de77a1c3d25f7d9fbe7f85fe223d78891b625466553bf4487`
+- 大小：32,208,071 B
 
 ## V3 全量归档
 
@@ -43,6 +43,7 @@ V3 App 的 `A3.*` 正式版本已全部进入 GitHub Releases，共 **103 个 ta
 
 | 版本 | 日期 | 配套后端 | 摘要 | 发布页 |
 |---|---|---|---|---|
+| `A4.1.14 / 41014` | 2026-12-11 | `4.1.6` | 修复 V4 后台升级 `confirm must be "update"`：客户端改发 `{'confirm':'update'}`，补回归测试 | [A4.1.14](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.14) |
 | `A4.1.13 / 41013` | 2026-12-10 | `4.1.6` | 内置 V4.1.6；停机拆 WireGuard、卸载确认进程死亡、安装前基线与完整清理 | [A4.1.13](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.13) |
 | `A4.1.3 / 41003` | 2026-12-09 | `4.1.4` | 自愈备份卡与恢复、白名单 64 条预算、访客网络文案、审计 4 MB 轮转 | [A4.1.3](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.3) |
 | `A4.1.2 / 41002` | 2026-12-09 | `4.1.3` | 白名单开关/设备名单、漂移重放、清空策略计数 | [A4.1.2](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.2) |
@@ -55,7 +56,7 @@ V3 App 的 `A3.*` 正式版本已全部进入 GitHub Releases，共 **103 个 ta
 
 ## 每个 Release 的资产
 
-- `OWC V4-<版本>-arm64.apk` — 已签名的 arm64 安装包；GitHub 会把空格转成点
+- `OWC-V4-<版本>-arm64.apk` — 已签名的 arm64 安装包
 - `app-manifest.json` — 对应版本的签名清单，`.url` 可指向直达 CDN；GitHub Release 资产作为 `mirror_urls` 镜像
 
 Release 是版本化、不可变的下载地址；`latest` 只指向最新正式版。旧版本仍可从各自 Release 回滚下载。
