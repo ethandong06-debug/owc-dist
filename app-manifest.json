@@ -1,12 +1,12 @@
 {
-  "version": "A4.1.12",
-  "version_code": 41012,
-  "url": "https://github.com/ethandong06-debug/owc-dist/releases/download/A4.1.12/OWC.V4-A4.1.12-arm64.apk",
-  "sha256": "185cea2a3202399fb8bff632e558682279030107209a9bcc657f4229c00d17de",
-  "size": 32184203,
-  "signature": "M6I6yujXBh9EnhR3MDNoFhLLniIbWsjW7IbSwmxhjndJpEDhMowxi4I2TzaIQCrkg1xjSEPYzsmyaRZ3ifCQBw==",
-  "notes": "设置 → 危险操作新增「一键清除后端与登录」：SSH 卸载 owcd-v4、清 OWC 远程隧道，再清空本机档案并回登录页；卸载失败不删本机登录。591 项测试通过。",
+  "version": "A4.1.13",
+  "version_code": 41013,
+  "url": "https://aka.doubaocdn.com/s/sSuaDL9VPb",
+  "sha256": "1c01f167bc78cc3d1ba10612e7955784de1502c787c3ce1c306fb5b2c11d983e",
+  "size": 31087419,
+  "signature": "knpXZJQLMbs0usHOAE5jfq4QgPK/BH4zLIU4TmyOthN+RiAKHlds6FqdgZHvJEm0GUMOta9bLa8d1JcxzJxXBg==",
+  "notes": "内置 OWC V4.1.6：后端停止时先停事件监听、再拆 WireGuard 与 network.owcwg4；卸载脚本确认 owcd-v4 死亡后才删文件，失败以 3 退出并保留数据；首次安装生成基线与完整清理。591 项测试通过。",
   "mirror_urls": [
-    "https://my.feishu.cn/file/CtrpbbowdoxI6SxoxLjcP0jPnYt"
+    "https://my.feishu.cn/file/W1UdbQeeWoHXWPx3KJMc0NdEnab"
   ]
 }
