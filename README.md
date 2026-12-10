@@ -23,14 +23,14 @@ App 先校验清单的 Ed25519 签名，再下载 APK 并校验 SHA256 与大小
 
 ## 最新版本
 
-- 版本：`A4.1.3 / 41003`
-- 配套后端：`OWC V4.1.4`
-- 发布页：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.3
+- 版本：`A4.1.13 / 41013`
+- 配套后端：`OWC V4.1.6`
+- 发布页：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.13
 - 签名清单：https://github.com/ethandong06-debug/owc-dist/releases/latest/download/app-manifest.json
-- CDN：https://aka.doubaocdn.com/s/wTUfGvkjZw
-- 飞书：https://my.feishu.cn/file/BmYxb9N05oHspIxeGY8cSMeHnDE
-- SHA-256：`e7afacd13e3d5e17cfc8fdf05ef2c12cd1125478bf74e68a4ca714a387678101`
-- 大小：30,668,481 B
+- CDN：https://aka.doubaocdn.com/s/sSuaDL9VPb
+- 飞书：https://my.feishu.cn/file/W1UdbQeeWoHXWPx3KJMc0NdEnab
+- SHA-256：`1c01f167bc78cc3d1ba10612e7955784de1502c787c3ce1c306fb5b2c11d983e`
+- 大小：31,087,419 B
 
 ## V3 全量归档
 
@@ -43,6 +43,7 @@ V3 App 的 `A3.*` 正式版本已全部进入 GitHub Releases，共 **103 个 ta
 
 | 版本 | 日期 | 配套后端 | 摘要 | 发布页 |
 |---|---|---|---|---|
+| `A4.1.13 / 41013` | 2026-12-10 | `4.1.6` | 内置 V4.1.6；停机拆 WireGuard、卸载确认进程死亡、安装前基线与完整清理 | [A4.1.13](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.13) |
 | `A4.1.3 / 41003` | 2026-12-09 | `4.1.4` | 自愈备份卡与恢复、白名单 64 条预算、访客网络文案、审计 4 MB 轮转 | [A4.1.3](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.3) |
 | `A4.1.2 / 41002` | 2026-12-09 | `4.1.3` | 白名单开关/设备名单、漂移重放、清空策略计数 | [A4.1.2](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.2) |
 | `A4.1.1 / 41001` | 2026-12-09 | `4.1.2` | WireGuard 一键隧道、审计 items、LAN DHCP/WAN 速率/DDNS 状态修复 | [A4.1.1](https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.1.1) |
