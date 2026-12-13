@@ -1,0 +1,15 @@
+{
+  "version": "A4.3.1",
+  "version_code": 43001,
+  "tag": "A4.3.1",
+  "asset_name": "OWC-V4-A4.3.1-arm64.apk",
+  "apk_url": "https://aka.doubaocdn.com/s/2wJs4IDaYe",
+  "download_url": "https://aka.doubaocdn.com/s/2wJs4IDaYe",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-dist/releases/download/A4.3.1/OWC-V4-A4.3.1-arm64.apk"
+  ],
+  "sha256": "d7fd3b949f2cb1e469a871f75570f3ada6e77bad534d791a29cda95c8cc19928",
+  "size": 32273607,
+  "signature": "F7Ae1Bc6UyPFVJfs3ymsIY4myrOYNYRCCR/yxYsQGHXrIzgn8smZ3SR7rfyPXTbGJy/8zwvCRrr8giDKGzClBA==",
+  "notes": "# A4.3.1 / 43001 — 修复 SSH 主机密钥变化导致 V4 后端无法安装\n\n日期：2026-12-11\n配套后端：`V4 4.1.6`（本版不改后端）\n上一版：`A4.3.0 / 43000`\n问题来源：A4.3.0 真机安装 V4 后端时，SSH 返回 `HostKey has been changed: 192.168.10.1`，安装流程直接中断，重试也无法恢复。\n\n## 问题原因\n\n路由器重装、恢复出厂或换机后，SSH 主机密钥会变化。App 里保存的是旧指纹，Android 原生 `BootstrapHostKeyRepository` 发现不一致后返回 `CHANGED`，JSch 在认证前就断开。Dart 只拿到一句笼统的“SSH 未连接成功”，既没有新指纹，也没有替换旧 pin 的入口，所以每次重试都会撞同一堵墙。\n\n## 修复内容\n\n- 原生层在拒绝连接前记录本次实际读到的新指纹，并把它和旧指纹一起回传 Dart；不再只返回一句 `HostKey has been changed`。\n- `BootstrapResult` 新增 `hostKeyChanged`、`expectedFingerprint`；Dart/Android 两端字段对齐。\n- AppState 新增主机密钥变化状态，保存旧指纹、新指纹和对应主机；不会自动信任新密钥。\n- 安装失败卡新增 **“更换主机密钥并重试”** 入口；点击后先展示：\n  - 已保存（旧）指纹\n  - 本次读到（新）指纹\n  - 说明“通常发生在路由器重装、恢复出厂或换设备之后”\n- 只有用户确认后，才调用 `trustSshHostKey` 替换旧 pin，并自动重新发起 V4 后端安装；取消则不改任何指纹。\n- 普通“重试”在主机密钥变化时不再显示，避免用户反复撞同一个错误。\n- 错误摘要改为可执行文案：确认旧/新指纹后点“更换主机密钥并重试”。\n\n## 验证\n\n- `flutter analyze --no-pub`：228 个 issue，全部 info，**0 error / 0 warning**。\n- `OWC_V4=true flutter test --no-pub`：**596 passed / 1 skipped / 0 failed**。\n- 新增测试：\n  - 原生结果映射旧/新指纹与 `hostKeyChanged`。\n  - 登录页展示“更换主机密钥并重试”，弹出旧/新指纹确认层。\n  - `HostKey has been changed` 摘要能给出可执行文案。\n- APK 构建命令：\n\n```bash\nflutter build apk --release --target-platform android-arm64 \\\n  --no-tree-shake-icons \\\n  --build-name=4.3.1 --build-number=43001 \\\n  --dart-define=OWC_V4=true \\\n  --dart-define=APP_VERSION=A4.3.1 \\\n  --dart-define=APP_VERSION_CODE=43001\n```\n\n## 校验\n\n- APK：`OWC-V4-A4.3.1-arm64.apk`\n- 包名：`com.jason.openwrtconsole.v4`\n- versionName / versionCode：`4.3.1` / `43001`\n- 大小：32,273,607 B\n- SHA-256：`d7fd3b949f2cb1e469a871f75570f3ada6e77bad534d791a29cda95c8cc19928`\n- 签名证书 SHA-256：`1ef357a746fee826f7bf646d7c7783b88a4ab6ed9e8a266b1e8abf9127d039a3`\n- `apksigner verify`：通过\n\n## 下载\n\n- CDN：https://aka.doubaocdn.com/s/2wJs4IDaYe\n- 飞书：https://my.feishu.cn/file/CxYmbJ326ox8JJxHoaacX0conBb\n- GitHub Release：https://github.com/ethandong06-debug/owc-dist/releases/tag/A4.3.1\n\n## 限制\n\n- 本版修复的是“主机密钥变化”这一条真实失败路径；**尚未在 Android 真机上复现旧密钥/新密钥切换**。A4.3.0 的页面主带已由用户真机确认，本版只改 SSH 安装链路。\n- 本版不改后端，后端仍为 `V4 4.1.6`；鸿蒙端仍未同步 A4.x。\n- 如果确认新指纹后仍然失败，展开安装日志看最后一行；下一步需要区分是 `/tmp` 空间、安装脚本还是 SSH 会话中断。\n"
+}
